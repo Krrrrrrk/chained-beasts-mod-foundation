@@ -99,7 +99,7 @@ internal static class NativeCombat
         foreach (var type in typeof(Weapon).Assembly.GetTypes().Where(type => type == typeof(Weapon) || type.IsSubclassOf(typeof(Weapon))))
         {
             var method = type.GetMethod(nameof(Weapon.AttackEffect), BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly);
-            if (method is not null) FeaturePatcher.Patch(harmony, typeof(NativeCombat), method, nameof(WeaponBefore), finalizer: nameof(ContactFinally));
+            if (method is not null && NativeHookPolicy.ObserveWeaponMethod(type.FullName, method.Name)) FeaturePatcher.Patch(harmony, typeof(NativeCombat), method, nameof(WeaponBefore), finalizer: nameof(ContactFinally));
             var commit = type.GetMethod(nameof(Weapon.Attack), BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly);
             if (commit is not null && NativeHookPolicy.ObserveWeaponMethod(type.FullName, commit.Name))
                 FeaturePatcher.Patch(harmony, typeof(NativeCombat), commit, nameof(AttackBefore), finalizer: nameof(ContactFinally));
@@ -115,11 +115,11 @@ internal static class NativeCombat
         Patch(typeof(NetworkAgent), nameof(NetworkAgent.OnNetworkDespawn), nameof(AgentDespawned));
         Patch(typeof(WeaponFlail), nameof(WeaponFlail.PerformCollision), nameof(WeaponBefore), finallyName: nameof(ContactFinally), args: new[] { typeof(bool), typeof(bool) });
         Patch(typeof(Projectile), nameof(Projectile.DealDamage), nameof(ProjectileBefore), finallyName: nameof(ProjectileFinally), args: new[]
-            { typeof(NetworkHealthObject), typeof(bool), typeof(BattleEventData), typeof(bool) });
+            { typeof(NetworkHealthObject), typeof(bool), typeof(BattleEventData), typeof(bool), typeof(bool) });
         Patch(typeof(NetworkHealthObject), nameof(NetworkHealthObject.TakeDamage), nameof(DamageBefore), nameof(DamageAfter), nameof(DamageFinally),
             typeof(float), typeof(int), typeof(DamageType), typeof(DamageEventSource), typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool));
         Patch(typeof(NetworkHealthObject), "TakeDamageRpc", nameof(ReceiptBefore), nameof(ReceiptAfter), null,
-            typeof(int), typeof(ulong), typeof(bool), typeof(DamageType), typeof(bool), typeof(bool), typeof(bool), typeof(RpcParams));
+            typeof(int), typeof(ulong), typeof(bool), typeof(DamageType), typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(RpcParams));
         Patch(typeof(Weapon), nameof(Weapon.LoseDurability), nameof(BreakBefore), nameof(BreakAfter), nameof(BreakFinally), typeof(int));
         Patch(typeof(NetworkAgent), nameof(NetworkAgent.DestroyWeapon), nameof(DestroyedDuringLoss), args: new[] { typeof(EquipType), typeof(bool) });
         FoundationServices.RunReset += Reset;

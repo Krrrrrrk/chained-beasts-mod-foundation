@@ -15,9 +15,9 @@ internal static class NativeCatalogAndStats
         void Patch(Type type, string name, string prefix = null, string postfix = null, params Type[] parameters) =>
             FeaturePatcher.Patch(harmony, typeof(NativeCatalogAndStats), FeaturePatcher.RequireMethod(type, name, parameters), prefix, postfix);
         Patch(typeof(GameLibrary), nameof(GameLibrary.Init), nameof(LibraryBefore), nameof(LibraryAfter));
-        Patch(typeof(GameLibrary), nameof(GameLibrary.GetAllSkillTypes), postfix: nameof(Skills));
+        Patch(typeof(GameLibrary), nameof(GameLibrary.GetAllSkillTypes), postfix: nameof(Skills), parameters: new[] { typeof(bool) });
         Patch(typeof(GameLibrary), nameof(GameLibrary.GetAllPurchaseTypes), postfix: nameof(Equipment), parameters: new[] { typeof(bool) });
-        Patch(typeof(GameLibrary), nameof(GameLibrary.GetAllInjuryTypes), postfix: nameof(Afflictions));
+        Patch(typeof(GameLibrary), nameof(GameLibrary.GetAllInjuryTypes), postfix: nameof(Afflictions), parameters: new[] { typeof(bool) });
         foreach (var target in new[]
         {
             (typeof(PlayerData), nameof(PlayerData.MaxHealth), nameof(MaximumHealth)),

@@ -1,6 +1,6 @@
 # Chained Beasts Mod Foundation + Terms & Contusions
 
-I've given this a surface-level test on **Chained Beasts 1.0.3 (Steam build 26775394)**, and the basic features appear to be working. I haven't checked every mechanic or edge case.
+Updated for **Chained Beasts 1.2.0 (Steam build 27542405)**. Builds and offline checks pass; this update has not been tested in game. The previous surface-level test was on 1.0.3.
 
 I started messing around with modding **Chained Beasts** and ended up making two things:
 
@@ -9,9 +9,9 @@ I started messing around with modding **Chained Beasts** and ended up making two
 
 You can just download Terms & Contusions and play, or dig into Foundation and make something yourself. **You don't need to know anything about coding to install the playable mod.**
 
-**[Download Terms & Contusions + Foundation v1.1.4](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.4/TermsAndContusions-with-Foundation-1.1.4.zip)**
+**[Download Terms & Contusions + Foundation v1.1.5](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.5/TermsAndContusions-with-Foundation-1.1.5.zip)**
 
-Made for **Chained Beasts 1.0.3**, Steam build **26775394**, on **64-bit Windows**. If the game updates, check the [compatibility notes](docs/GAME_UPDATE_1.0.2.md) before assuming everything still works.
+Made for **Chained Beasts 1.2.0**, Steam build **27542405**, on **64-bit Windows**. If the game updates, check the [compatibility notes](docs/GAME_UPDATE_1.2.0.md) before assuming everything still works.
 
 **Just want to play?** Head to [Quick install](#quick-install).
 
@@ -19,7 +19,7 @@ Made for **Chained Beasts 1.0.3**, Steam build **26775394**, on **64-bit Windows
 
 A small warning before we go any further: **I haven't tried to balance this stuff.** A skill might be hilariously overpowered, underwhelming, or just plain broken. That's half the fun of experimenting, but don't say I didn't warn you.
 
-I'm keeping Foundation/TC, [FPS Mod](https://github.com/Krrrrrrk/Chained-Beasts_FPS-Mod), [Battle Numbers](https://github.com/Krrrrrrk/Chained-Beasts_Battle-Numbers) and [Divine Numbers](https://github.com/Krrrrrrk/Chained-Beasts_Divine-Numbers) updated. [Matchmaking](https://github.com/Krrrrrrk/chained-beasts-matchmaking), [Rerolls](https://github.com/Krrrrrrk/Chained-Beasts_Rerolls) and [Hybrids](https://github.com/Krrrrrrk/Chained-Beasts_Hybrids) are retired and won't receive more updates.
+I'm keeping Foundation/TC, [FPS Mod](https://github.com/Krrrrrrk/Chained-Beasts_FPS-Mod) and [Divine Numbers](https://github.com/Krrrrrrk/Chained-Beasts_Divine-Numbers) updated. [Battle Numbers](https://github.com/Krrrrrrk/Chained-Beasts_Battle-Numbers), [Matchmaking](https://github.com/Krrrrrrk/chained-beasts-matchmaking), [Rerolls](https://github.com/Krrrrrrk/Chained-Beasts_Rerolls) and [Hybrids](https://github.com/Krrrrrrk/Chained-Beasts_Hybrids) are retired and won't receive more updates.
 
 **New in 1.1.0:** Eye Level puts you in first person for the next battle. It's always a three-skull potion, with the strongest normal potion healing in that offer set. The TC menu lets you choose potion-only play or voluntary F9 switching. [How the modes work](#eye-level-and-fps-mod).
 
@@ -66,7 +66,7 @@ Make sure you grab the **IL2CPP x64** download, not Mono or x86. If it isn't loa
 
 ### 3. Install Terms & Contusions
 
-**[Download the v1.1.4 mod ZIP (includes Foundation)](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.4/TermsAndContusions-with-Foundation-1.1.4.zip)**
+**[Download the v1.1.5 mod ZIP (includes Foundation)](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.5/TermsAndContusions-with-Foundation-1.1.5.zip)**
 
 Extract the ZIP's `BepInEx` folder into the same game folder and merge it with the one you already installed.
 
@@ -89,7 +89,7 @@ Offers are randomized, so you might not see a custom item immediately. Look for 
 
 If something's not working, I've got guides for [troubleshooting](docs/INSTALLATION.md#troubleshooting), [configuration](docs/INSTALLATION.md#configuration), and [uninstalling or rolling back](docs/INSTALLATION.md#uninstalling-and-rolling-back).
 
-The [v1.1.4 release page](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.4) also has individual downloads if you don't want the combined package.
+The [v1.1.5 release page](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.5) also has individual downloads if you don't want the combined package.
 
 ## Choose your TC content
 
@@ -169,9 +169,9 @@ The latest build includes fixes for client trainer skill generation, checkpoint 
 
 Back up your **entire save, config, and plugin setup** before changing versions, and follow the [multiplayer setup and testing guide](docs/MULTIPLAYER.md) rather than guessing.
 
-The recommended [Foundation + Terms & Contusions ZIP](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.4/TermsAndContusions-with-Foundation-1.1.4.zip) is the one you want for this.
+The recommended [Foundation + Terms & Contusions ZIP](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.5/TermsAndContusions-with-Foundation-1.1.5.zip) is the one you want for this.
 
-My separate [Battle Numbers mod](https://github.com/Krrrrrrk/Chained-Beasts_Battle-Numbers/releases) is completely optional and has its own downloads.
+Battle Numbers is archived and has no supported 1.2.0 release.
 
 ## Configuration and F1 tools
 
@@ -214,9 +214,9 @@ If you want to get deeper into how it all works, there's documentation on the [a
 
 ## Current limitations
 
-This release was built for **Chained Beasts 1.0.3 (Steam build 26775394)**, **Unity 6000.3.21f1**, **Windows x64**, and the BepInEx version linked above.
+This release was built for **Chained Beasts 1.2.0 (Steam build 27542405)**, **Unity 6000.3.21f1**, **Windows x64**, and the BepInEx version linked above.
 
-Solo and multiplayer have been working in my tests, but I haven't tried every skill rank, combination, save/resume case, or host/client interaction. There are definitely still things to find.
+Earlier releases worked in surface-level Solo and multiplayer tests. The 1.2.0 compatibility update passes builds and offline checks; skill combinations, save/resume cases, camera behavior and host/client play still need an in-game retest.
 
 A few known limitations:
 
@@ -226,7 +226,7 @@ A few known limitations:
 - Custom save data isn't automatically synced by Steam Cloud. Back up saves **together with the mod DLLs and configs** they depend on.
 - Restoring a full arena instance or the exact current stamina state isn't supported.
 
-The [v1.1.0 release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.0) and [game compatibility notes](docs/GAME_UPDATE_1.0.2.md) have more detail.
+The [v1.1.0 release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.0) and [game compatibility notes](docs/GAME_UPDATE_1.2.0.md) have more detail.
 
 ## Bug reports
 

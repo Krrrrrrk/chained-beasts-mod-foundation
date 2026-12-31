@@ -100,16 +100,16 @@ internal static class NativeMultiplayer
         using var stream = File.OpenRead(Path.Combine(BepInEx.Paths.GameRootPath, "GameAssembly.dll"));
         using var hash = SHA256.Create();
         var digest = Convert.ToHexString(hash.ComputeHash(stream)).ToLowerInvariant();
-        if (digest != "ae48a9c3f8018d3f996c4e692a3736f8b5dcb4ead5c8d0e6e40f3e83f0004a6a")
+        if (digest != "aaf09f7000da65742bf7f26cccbb64d77dfdfcf829e373ce1f238598d111b1b3")
             throw new NotSupportedException("Uninspected game build; multiplayer hooks disabled. GameAssembly SHA256=" + digest);
-        MultiplayerServices.RegisterCompatibility("native-game", digest, "Steam-26775394");
+        MultiplayerServices.RegisterCompatibility("native-game", digest, "Steam-27542405");
     }
 
     internal static void Install(Harmony harmony)
     {
         MultiplayerServices.RegisterBinary(typeof(Plugin).Assembly);
         FeaturePatcher.Patch(harmony, typeof(NativeMultiplayer), FeaturePatcher.RequireMethod(typeof(RunDataManager), nameof(RunDataManager.StartNewRunRpc),
-            typeof(int), typeof(int), typeof(AscensionLevel), typeof(DifficultyConfig), typeof(int)), prefix: nameof(CanStart));
+            typeof(int), typeof(int), typeof(AscensionLevel), typeof(DifficultyConfig), typeof(Il2CppStructArray<MetaUnlock>), typeof(Il2CppStructArray<InjuryType>), typeof(int), typeof(int), typeof(int)), prefix: nameof(CanStart));
         FoundationServices.BattleStarted += key => { if (MultiplayerServices.IsHost) { Ledger.Clear(); LedgerBattle = key; PublishMoney(); } GoldClaims.Clear(); GoldStates.Clear(); };
         FoundationServices.RunReset += () => { Ledger.Clear(); LedgerBattle = null; GoldClaims.Clear(); GoldStates.Clear(); GoldFeedback.Clear(); };
         FoundationServices.CheckpointValidating += snapshot =>

@@ -63,13 +63,13 @@ internal static class NativePersistence
         Patch(typeof(PlayerData.Checkpoint), nameof(PlayerData.Checkpoint.Validate), prefix: nameof(ValidateBefore), finalizer: nameof(ValidateFinally));
         Patch(typeof(NetworkSession), nameof(NetworkSession.RestoreCheckpoint), prefix: nameof(AllowRestore));
         Patch(typeof(NetworkSession), nameof(NetworkSession.ExecuteRestoreStepRpc), prefix: nameof(ContinueRestore), parameters: new[] { typeof(int) });
-        Patch(typeof(RunDataManager), nameof(RunDataManager.RestoreCheckpoint), nameof(RestoreBefore), nameof(RestoreAfter), nameof(RestoreFinally), typeof(RunDataManager.Checkpoint));
+        Patch(typeof(RunDataManager), nameof(RunDataManager.RestoreCheckpoint), nameof(RestoreBefore), nameof(RestoreAfter), nameof(RestoreFinally), typeof(RunDataManager.Checkpoint), typeof(bool));
         Patch(typeof(PlayerData), nameof(PlayerData.RestoreCheckpoint), nameof(PlayerRestoreBefore), nameof(PlayerRestoreAfter), nameof(PlayerRestoreFinally), typeof(PlayerData.Checkpoint));
         Patch(typeof(PlayerData), nameof(PlayerData.OnCheckpointSynced), nameof(SyncBefore), null, nameof(ValidateFinally), typeof(PlayerData.Checkpoint), typeof(bool));
         Patch(typeof(NetworkSession), nameof(NetworkSession.ClearCheckpoint), postfix: nameof(Cleared));
         Patch(typeof(RunDataManager), nameof(RunDataManager.Reset), prefix: nameof(Reset));
         Patch(typeof(RunDataManager), nameof(RunDataManager.StartNewRunRpc), postfix: nameof(NewRun), parameters: new[]
-            { typeof(int), typeof(int), typeof(AscensionLevel), typeof(DifficultyConfig), typeof(int) });
+            { typeof(int), typeof(int), typeof(AscensionLevel), typeof(DifficultyConfig), typeof(Il2CppStructArray<MetaUnlock>), typeof(Il2CppStructArray<InjuryType>), typeof(int), typeof(int), typeof(int) });
         Patch(typeof(GameLevel), "OnStateChanged", postfix: nameof(LevelStateChanged), parameters: new[] { typeof(int) });
         foreach (var platform in new[] { typeof(Platforms.Steam), typeof(Platforms.Standalone) })
             Patch(platform, nameof(Platforms.Steam.WriteFile), nameof(WriteBefore), nameof(WriteAfter), null,

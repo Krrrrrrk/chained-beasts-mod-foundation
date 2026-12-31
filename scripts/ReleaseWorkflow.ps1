@@ -1,7 +1,7 @@
 # Shared local-only packaging/deployment helpers. Dot-source; importing never builds, deploys or launches.
 Set-StrictMode -Version Latest
-$script:ReleaseVersion = '1.1.4'
-$script:ExpectedGameHash = 'ae48a9c3f8018d3f996c4e692a3736f8b5dcb4ead5c8d0e6e40f3e83f0004a6a'
+$script:ReleaseVersion = '1.1.5'
+$script:ExpectedGameHash = 'aaf09f7000da65742bf7f26cccbb64d77dfdfcf829e373ce1f238598d111b1b3'
 $script:ProductNames = @('ChainedBeasts.ModFoundation','TermsAndContusions')
 function Get-RepositoryRoot { [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..')) }
 function Resolve-GameRoot([string]$GameRoot) {
@@ -30,7 +30,7 @@ function Get-ProductFiles([string]$Configuration='Release') {
     foreach($name in $script:ProductNames) {
         $path=Join-Path $repo "src/$name/bin/$Configuration/net6.0/$name.dll"
         $assembly=[Reflection.AssemblyName]::GetAssemblyName($path) # Metadata only; never load/execute the plugin.
-        $version = if($name -eq 'ChainedBeasts.FirstPerson'){'0.2.2'}else{$script:ReleaseVersion}
+        $version = if($name -eq 'ChainedBeasts.FirstPerson'){'0.2.3'}else{$script:ReleaseVersion}
         if ($assembly.Name -ne $name -or $assembly.Version.ToString(3) -ne $version) { throw "Unexpected assembly identity/version: $path" }
         [pscustomobject]@{name=$name;path=$path;sha256=(Get-Sha $path);version=$version}
     }
