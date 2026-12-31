@@ -2,16 +2,16 @@
 
 **Just want to play Terms & Contusions?** Use the [player quick install](../../README.md#quick-install). This page is for building source and making mods.
 
-Foundation supplies reusable registration, checkpoint state, modifiers and lifecycle integration. Separate plugins own their definitions and gameplay rules. The [**1.1.5 release**](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.5) targets Chained Beasts 1.2.0 / Steam build 27542405 and retains experimental multiplayer and confirmed activation feedback. Foundation can be installed without Terms & Contusions.
+Foundation supplies reusable registration, checkpoint state, modifiers and lifecycle integration. Separate plugins own their definitions and gameplay rules. The [**1.1.6 release**](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6) targets Chained Beasts 1.2.0 / Steam build 27542405 and retains experimental multiplayer and confirmed activation feedback. Foundation can be installed without Terms & Contusions.
 
-Start with the setup below, then follow the [separate-mod walkthrough](SEPARATE_MOD.md). The 1.2.0 update passes compilation and offline checks; gameplay, checkpoint and host/client retesting remain pending. See [release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.5).
+Start with the setup below, then follow the [separate-mod walkthrough](SEPARATE_MOD.md). The 1.2.0 update passes compilation and offline checks; gameplay, checkpoint and host/client retesting remain pending. See [release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6).
 
 ## Products and prerequisites
 
 | Product | Assembly | BepInEx GUID | Current release | Previous release (game 1.0.1) |
 |---|---|---|---|---|
-| Foundation | `ChainedBeasts.ModFoundation.dll` | `local.chainedbeasts.modfoundation` | `1.1.5` | `0.9.1` |
-| Terms & Contusions | `TermsAndContusions.dll` | `local.chainedbeasts.termsandcontusions` | `1.1.5` | `0.9.1` |
+| Foundation | `ChainedBeasts.ModFoundation.dll` | `local.chainedbeasts.modfoundation` | `1.1.6` | `0.9.1` |
+| Terms & Contusions | `TermsAndContusions.dll` | `local.chainedbeasts.termsandcontusions` | `1.1.6` | `0.9.1` |
 | Optional teaching example | `StandaloneContentExample.dll` | `example.chainedbeasts.standalonecontent` | `0.8.0` | Not shipped with pack |
 
 Install these development prerequisites:
@@ -49,7 +49,7 @@ Create local release ZIPs after a successful build:
 pwsh -NoProfile -File .\scripts\package-plugins.ps1 -SkipBuild
 ```
 
-The current source builds **1.1.5** for game 1.2.0. Packages are written to `artifacts/packages/1.1.5`; prebuilt downloads are on the [1.1.5 release](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.5). For multiplayer requirements, pending host/client tests, read [MULTIPLAYER.md](../MULTIPLAYER.md). For deployment and paired rollback, read the [advanced script section of the installation guide](../INSTALLATION.md#building-and-scripted-installation) before using the release helpers.
+The current source builds **1.1.6** for game 1.2.0. Packages are written to `artifacts/packages/1.1.6`; prebuilt downloads are on the [1.1.6 release](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6). For multiplayer requirements, pending host/client tests, read [MULTIPLAYER.md](../MULTIPLAYER.md). For deployment and paired rollback, read the [advanced script section of the installation guide](../INSTALLATION.md#building-and-scripted-installation) before using the release helpers.
 
 The build command supports `-FoundationOnly`. Build commands never deploy or launch the game. Deployment requires explicit -Deploy and makes a matching complete checkpoint; default build invocations cannot install.
 

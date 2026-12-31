@@ -1,6 +1,6 @@
 # Shared local-only packaging/deployment helpers. Dot-source; importing never builds, deploys or launches.
 Set-StrictMode -Version Latest
-$script:ReleaseVersion = '1.1.5'
+$script:ReleaseVersion = '1.1.6'
 $script:ExpectedGameHash = 'aaf09f7000da65742bf7f26cccbb64d77dfdfcf829e373ce1f238598d111b1b3'
 $script:ProductNames = @('ChainedBeasts.ModFoundation','TermsAndContusions')
 function Get-RepositoryRoot { [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..')) }

@@ -17,6 +17,10 @@ public static class CheckpointWireProjection
         foreach (var node in players) NormalizePlayer(node as JsonObject ?? throw new InvalidDataException("Missing native checkpoint player."), awardCount);
         Trim(root, "purchaseCount", "purchases");
         Trim(root, "previousMissionCount", "previousMissions");
+        // Added in 1.2.0. NetworkSerialize writes only the active count,
+        // while Json.NET can include unused native array capacity.
+        foreach (var pair in new[] { ("metaUnlockCount", "metaUnlocks"), ("blockedInjuryCount", "blockedInjuries") })
+            if (root.ContainsKey(pair.Item1) || root.ContainsKey(pair.Item2)) Trim(root, pair.Item1, pair.Item2);
         // Native NetworkSerialize changes a null arena string to the empty string on the writer.
         if (root["previousArena"] is null) root["previousArena"] = "";
         return CheckpointJson.Fingerprint(root.ToJsonString());
@@ -33,11 +37,31 @@ public static class CheckpointWireProjection
     {
         // This is the only PlayerData.Checkpoint field omitted by the game's NetworkSerialize.
         player.Remove("playerName");
-        Trim(player, "skillCount", "skillLevels"); Trim(player, "skillCount", "skillOrder");
-        Trim(player, "injuryCount", "injuryLevels"); Trim(player, "injuryCount", "injuryOrder");
+        if (player.ContainsKey("skills"))
+        {
+            // 1.2.0 serializes sparse named dictionaries, not the backing arrays.
+            // Keep every named level/order and every other new field in the hash.
+            RequireNamedLevels(player, "skills"); RequireNamedLevels(player, "injuries");
+        }
+        else
+        {
+            Trim(player, "skillCount", "skillLevels"); Trim(player, "skillCount", "skillOrder");
+            Trim(player, "injuryCount", "injuryLevels"); Trim(player, "injuryCount", "injuryOrder");
+        }
         Trim(player, "previousSurgeryCount", "previousSurgeries");
         if (awardCount < 1) throw new InvalidDataException("Invalid native award enumeration.");
         TrimTo(player, "awardStats", awardCount);
+    }
+
+    private static void RequireNamedLevels(JsonObject player, string name)
+    {
+        var levels = player[name] as JsonObject ?? throw new InvalidDataException("Missing named checkpoint dictionary: " + name);
+        foreach (var entry in levels)
+        {
+            var saved = entry.Value as JsonObject ?? throw new InvalidDataException("Invalid named checkpoint entry: " + entry.Key);
+            _ = saved["level"]?.GetValue<int>() ?? throw new InvalidDataException("Missing named checkpoint level.");
+            _ = saved["order"]?.GetValue<int>() ?? throw new InvalidDataException("Missing named checkpoint order.");
+        }
     }
 
     private static JsonArray Trim(JsonObject parent, string countName, string arrayName) =>

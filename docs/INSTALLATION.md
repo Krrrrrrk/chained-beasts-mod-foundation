@@ -6,7 +6,7 @@
 
 [Quick install on the main page](../README.md#quick-install) · [Updating an existing install](#updating-an-existing-install) · [Troubleshooting](#troubleshooting) · [Make your own mod](foundation/README.md)
 
-These instructions cover the **1.1.5 release** for the **Windows 64-bit Steam version of Chained Beasts 1.2.0 / build 27542405**. [Back up your install and saves](#back-up-your-install-and-saves) before adding mods or changing versions.
+These instructions cover the **1.1.6 release** for the **Windows 64-bit Steam version of Chained Beasts 1.2.0 / build 27542405**. [Back up your install and saves](#back-up-your-install-and-saves) before adding mods or changing versions.
 
 Earlier releases passed surface-level Solo and multiplayer tests, including an Iron Grip test. For 1.2.0, compilation and offline checks pass; gameplay and save/restore retesting are pending. Older 0.8.3/0.9.1 downloads target game 1.0.1 and are incompatible
 with the updated game. See [compatibility notes](GAME_UPDATE_1.0.2.md) and
@@ -43,7 +43,7 @@ The download above is the loader used with this project. BepInEx 5 and Unity Mon
 
 ### 3. Install the combined mod package
 
-1. Download [**TermsAndContusions-with-Foundation-1.1.5.zip**](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.5/TermsAndContusions-with-Foundation-1.1.5.zip).
+1. Download [**TermsAndContusions-with-Foundation-1.1.6.zip**](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.6/TermsAndContusions-with-Foundation-1.1.6.zip).
 2. Extract the ZIP somewhere convenient, then open the extracted folder.
 3. Copy its **`BepInEx` folder into the game folder** and allow the folders to merge.
 
@@ -166,15 +166,15 @@ For source-built installations with a script-created backup, an advanced rollbac
 
 The inspected setup is **Windows x64**, **Chained Beasts 1.2.0 / Steam build 27542405**, **Unity 6000.3.21f1**, and **BepInEx 6.0.0-be.791+b782da4 Unity IL2CPP x64**. Other game builds and platforms are unverified. Multiplayer is experimental and requires the [matching-party setup](MULTIPLAYER.md); the new Iron Grip multiplayer cases still need checking.
 
-All packages are available on the [1.1.5 release page](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.5).
+All packages are available on the [1.1.6 release page](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6).
 
 | Download | Includes | Choose it when… |
 |---|---|---|
-| **`TermsAndContusions-with-Foundation-1.1.5.zip`** | Both mod DLLs | **You want to play Terms & Contusions.** |
-| `ChainedBeasts.ModFoundation-1.1.5.zip` | Foundation only | You need the shared infrastructure for a different Foundation-based mod. |
-| `TermsAndContusions-1.1.5.zip` | Content pack only | You already have matching Foundation installed. The combined ZIP is simpler for most players. |
+| **`TermsAndContusions-with-Foundation-1.1.6.zip`** | Both mod DLLs | **You want to play Terms & Contusions.** |
+| `ChainedBeasts.ModFoundation-1.1.6.zip` | Foundation only | You need the shared infrastructure for a different Foundation-based mod. |
+| `TermsAndContusions-1.1.6.zip` | Content pack only | You already have matching Foundation installed. The combined ZIP is simpler for most players. |
 
-Use matching **1.1.5** gameplay DLLs for this release. Packages also contain installation/license notices and a checksum manifest. They exclude the loader, game files, extracted assets, saves, configuration files, and optional teaching examples. Battle Numbers is archived; older releases are not supported on 1.2.0.
+Use matching **1.1.6** gameplay DLLs for this release. Packages also contain installation/license notices and a checksum manifest. They exclude the loader, game files, extracted assets, saves, configuration files, and optional teaching examples. Battle Numbers is archived; older releases are not supported on 1.2.0.
 
 **Testing status:** Built against the current 1.2.0 bindings and checked offline. Gameplay, multiplayer and save/restore retesting are pending. Earlier manual tests apply to earlier game builds.
 
@@ -197,7 +197,7 @@ pwsh -NoProfile -File .\scripts\build-and-deploy-plugin.ps1 -Deploy -SkipBuild `
 
 Omit `-SkipBuild` to build first. The script requires `-Deploy`, refuses while the game is running, checks the inspected game build, and creates a backup before replacing either of this project's DLLs. It detects old copies by assembly identity, including renamed/nested copies, while preserving unrelated plugins during installation. A partial-copy failure restores the previous owned DLLs.
 
-The backup and `artifacts/packages/1.1.5/deployment.json` record the current source installation and hashes. Its inspected `GameAssembly.dll` SHA-256 is `aaf09f7000da65742bf7f26cccbb64d77dfdfcf829e373ce1f238598d111b1b3` (Steam 27542405). A changed build requires reinspection. Restoring older plugins does not undo a Steam game update; releases for game 1.0.1 remain incompatible with game 1.2.0.
+The backup and `artifacts/packages/1.1.6/deployment.json` record the current source installation and hashes. Its inspected `GameAssembly.dll` SHA-256 is `aaf09f7000da65742bf7f26cccbb64d77dfdfcf829e373ce1f238598d111b1b3` (Steam 27542405). A changed build requires reinspection. Restoring older plugins does not undo a Steam game update; releases for game 1.0.1 remain incompatible with game 1.2.0.
 
 For a backup created by that workflow:
 

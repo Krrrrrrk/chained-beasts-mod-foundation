@@ -1,5 +1,7 @@
 # Chained Beasts Mod Foundation + Terms & Contusions
 
+**1.1.6 fixes a checkpoint error in the initial 1.2.0 update that could interrupt a new run or leave it stuck.** The new named skill/injury save format is supported alongside older checkpoints.
+
 Updated for **Chained Beasts 1.2.0 (Steam build 27542405)**. Builds and offline checks pass; this update has not been tested in game. The previous surface-level test was on 1.0.3.
 
 I started messing around with modding **Chained Beasts** and ended up making two things:
@@ -9,7 +11,7 @@ I started messing around with modding **Chained Beasts** and ended up making two
 
 You can just download Terms & Contusions and play, or dig into Foundation and make something yourself. **You don't need to know anything about coding to install the playable mod.**
 
-**[Download Terms & Contusions + Foundation v1.1.5](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.5/TermsAndContusions-with-Foundation-1.1.5.zip)**
+**[Download Terms & Contusions + Foundation v1.1.6](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.6/TermsAndContusions-with-Foundation-1.1.6.zip)**
 
 Made for **Chained Beasts 1.2.0**, Steam build **27542405**, on **64-bit Windows**. If the game updates, check the [compatibility notes](docs/GAME_UPDATE_1.2.0.md) before assuming everything still works.
 
@@ -66,7 +68,7 @@ Make sure you grab the **IL2CPP x64** download, not Mono or x86. If it isn't loa
 
 ### 3. Install Terms & Contusions
 
-**[Download the v1.1.5 mod ZIP (includes Foundation)](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.5/TermsAndContusions-with-Foundation-1.1.5.zip)**
+**[Download the v1.1.6 mod ZIP (includes Foundation)](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.6/TermsAndContusions-with-Foundation-1.1.6.zip)**
 
 Extract the ZIP's `BepInEx` folder into the same game folder and merge it with the one you already installed.
 
@@ -89,7 +91,7 @@ Offers are randomized, so you might not see a custom item immediately. Look for 
 
 If something's not working, I've got guides for [troubleshooting](docs/INSTALLATION.md#troubleshooting), [configuration](docs/INSTALLATION.md#configuration), and [uninstalling or rolling back](docs/INSTALLATION.md#uninstalling-and-rolling-back).
 
-The [v1.1.5 release page](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.5) also has individual downloads if you don't want the combined package.
+The [v1.1.6 release page](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6) also has individual downloads if you don't want the combined package.
 
 ## Choose your TC content
 
@@ -169,7 +171,7 @@ The latest build includes fixes for client trainer skill generation, checkpoint 
 
 Back up your **entire save, config, and plugin setup** before changing versions, and follow the [multiplayer setup and testing guide](docs/MULTIPLAYER.md) rather than guessing.
 
-The recommended [Foundation + Terms & Contusions ZIP](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.5/TermsAndContusions-with-Foundation-1.1.5.zip) is the one you want for this.
+The recommended [Foundation + Terms & Contusions ZIP](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.6/TermsAndContusions-with-Foundation-1.1.6.zip) is the one you want for this.
 
 Battle Numbers is archived and has no supported 1.2.0 release.
 

@@ -1,12 +1,12 @@
 # Play Terms & Contusions
 
-**Terms & Contusions** is the experimental gameplay pack built on Chained Beasts Mod Foundation. The current release is **1.1.5**.
+**Terms & Contusions** is the experimental gameplay pack built on Chained Beasts Mod Foundation. The current release is **1.1.6**.
 
 This release targets **game 1.2.0 / Steam build 27542405**. Compilation and offline checks pass; gameplay and multiplayer retesting are pending.
 Older releases through 0.9.1 target game 1.0.1.
 See [compatibility notes](../GAME_UPDATE_1.2.0.md) and [multiplayer setup](../MULTIPLAYER.md).
 
-**Ready to play?** Follow the [quick install](../../README.md#quick-install), or use the [detailed installation and update guide](../INSTALLATION.md). The [recommended combined download](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.5/TermsAndContusions-with-Foundation-1.1.5.zip) includes Foundation and TC, with Eye Level camera support built into TC. BepInEx is installed separately.
+**Ready to play?** Follow the [quick install](../../README.md#quick-install), or use the [detailed installation and update guide](../INSTALLATION.md). The [recommended combined download](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/download/v1.1.6/TermsAndContusions-with-Foundation-1.1.6.zip) includes Foundation and TC, with Eye Level camera support built into TC. BepInEx is installed separately.
 
 This page explains the content, settings and limitations. For source builds, use the [developer guide](../foundation/README.md).
 
@@ -89,7 +89,7 @@ For removal or a return to an older version, follow [uninstalling and rolling ba
 
 ## Verification and known limitations
 
-- The 1.2.0 update passes builds and offline checks. Individual entries, interactions and checkpoint cases still need in-game retesting. See [release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.5) and the [mechanics review](../ACTIVATION_FEEDBACK.md).
+- The 1.2.0 update passes builds and offline checks. Individual entries, interactions and checkpoint cases still need in-game retesting. See [release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6) and the [mechanics review](../ACTIVATION_FEEDBACK.md).
 - Multiplayer testing of **0.9.6** went well, but I still expect weird edge cases. **Iron Grip in 0.9.7 worked in my manual test; its multiplayer coverage still needs checking.** Every PC needs matching gameplay DLLs, content settings and the [required lobby/checkpoint setup](../MULTIPLAYER.md). Developer actions and forced offers still require the actual Solo session/authority checks.
 - Original icons and models are not included; the pack reuses visuals already present in the installed game.
 - New descriptions use English fallback. Previously supplied translations are retained but have not had native-speaker review.
@@ -97,7 +97,7 @@ For removal or a return to an older version, follow [uninstalling and rolling ba
 
 ## Build and installation
 
-Players can install the [ready-made release](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.5). To compile or modify the source, follow the [developer setup and build guide](../foundation/README.md#clone-and-build).
+Players can install the [ready-made release](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6). To compile or modify the source, follow the [developer setup and build guide](../foundation/README.md#clone-and-build).
 
 The production assemblies are `ChainedBeasts.ModFoundation.dll` and `TermsAndContusions.dll`. The content pack's assembly/namespace is `TermsAndContusions`; its BepInEx GUID is `local.chainedbeasts.termsandcontusions`. The 1.1.0 release declares Foundation `>=1.1.0 <2.0.0`; keep the matching production DLLs together. Older 0.8.3 downloads target the previous game build.
 

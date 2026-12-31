@@ -102,16 +102,42 @@ public static class CheckpointJson
         if (count < 1 || count > players.Length) throw new InvalidOperationException("Invalid checkpoint player count.");
         var ids = players.Take(count).Select(value => value.GetProperty("playerID").GetInt32()).ToArray();
         if (ids.Distinct().Count() != ids.Length) throw new InvalidOperationException("Duplicate checkpoint player identity.");
-        var levels = players[0].GetProperty("skillLevels");
-        var orders = players[0].GetProperty("skillOrder");
-        var marker = levels[noneIndex].GetInt32();
+        var (marker, order) = ReadDiscriminator(players[0], noneIndex);
         if (marker < 0 && marker != CheckpointEnvelope.Marker)
             throw new InvalidOperationException("Unknown checkpoint discriminator protocol; native data preserved.");
-        var token = marker == CheckpointEnvelope.Marker ? orders[noneIndex].GetInt32() : 0;
+        var token = marker == CheckpointEnvelope.Marker ? order : 0;
         if (marker == CheckpointEnvelope.Marker && token <= 0)
             throw new InvalidOperationException("Invalid custom checkpoint discriminator.");
         return new CheckpointIdentity(mode, root.GetProperty("runSeed").GetInt32(),
             root.GetProperty("runStartTime").GetInt32(), token, Fingerprint(runCheckpointJson), ids);
+    }
+
+    private static (int Level, int Order) ReadDiscriminator(JsonElement player, int noneIndex)
+    {
+        (int Level, int Order)? named = null;
+        // Since 1.2.0 Json.NET writes the private SkillsByName property as
+        // "skills" and its ShouldSerialize methods omit all three skill arrays.
+        // ToByName keeps nonzero level OR order, including our negative None marker.
+        if (player.TryGetProperty("skills", out var skills))
+        {
+            if (skills.ValueKind != JsonValueKind.Object)
+                throw new InvalidOperationException("Invalid named checkpoint skills.");
+            named = skills.TryGetProperty("None", out var saved)
+                ? (saved.GetProperty("level").GetInt32(), saved.GetProperty("order").GetInt32())
+                : (0, 0); // The native named representation omits zero entries.
+        }
+        if (player.TryGetProperty("skillLevels", out var levels))
+        {
+            var orders = player.GetProperty("skillOrder");
+            if (levels.ValueKind != JsonValueKind.Array || orders.ValueKind != JsonValueKind.Array ||
+                noneIndex < 0 || noneIndex >= levels.GetArrayLength() || noneIndex >= orders.GetArrayLength())
+                throw new InvalidOperationException("Invalid legacy checkpoint skill arrays.");
+            var legacy = (levels[noneIndex].GetInt32(), orders[noneIndex].GetInt32());
+            if (named.HasValue && named.Value != legacy)
+                throw new InvalidOperationException("Conflicting named and legacy checkpoint discriminators.");
+            return legacy;
+        }
+        return named ?? throw new InvalidOperationException("Checkpoint has no supported skill representation.");
     }
 
     public static IEnumerable<CheckpointIdentity> FromSave(string saveJson, int noneIndex)
