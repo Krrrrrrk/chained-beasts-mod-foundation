@@ -7,7 +7,7 @@
   "releaseChannel": "stable",
   "stableReleaseVersion": "1.1.6",
   "stableReleaseUrl": "https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6",
-  "status": "Foundation/TC 1.1.6 fixes checkpoint parsing for the 1.2.0 named skill/injury JSON format. Current and legacy schema regression, transfer and protocol checks pass; gameplay retest pending.",
+  "status": "Foundation/TC 1.1.6 fixes checkpoint parsing for the 1.2.0 named skill/injury JSON format. The maintainer confirmed the current setup working after the fix, including the movement issue. Builds and offline checks pass; full mechanics and multiplayer coverage remain unverified.",
   "entries": [
     {
       "key": "terms-and-contusions:skill/bulk-up",
@@ -531,7 +531,9 @@
       "scope": "Basic Solo and multiplayer reported working at0.9.6. Iron Grip0.9.7 subsequently reported working in a manual test; full pickup/block/cleanup/latency/save-resume and new-skill multiplayer coverage is not established.",
       "reported": true
     },
-    "manualSmokeTestReported": false
+    "manualSmokeTestReported": true,
+    "manualSmokeTestVersion": "1.1.6",
+    "manualSmokeTestScope": "Surface-level retest of the current installed setup after the Foundation/TC 1.1.6 checkpoint fix. The reported movement issue is resolved. Individual camera modes, numeric mechanics, save/restore edge cases and multiplayer coverage were not enumerated."
   },
   "directHitReview": {
     "version": "0.9.3",
@@ -653,7 +655,19 @@
     "gameVersion": "1.2.0",
     "steamBuild": "27542405",
     "runtimeVerified": false,
-    "gameLaunched": false,
-    "gameplayRetestPending": true
+    "gameplayRetestPending": false,
+    "manualPlayReported": {
+      "date": "2026-12-31",
+      "status": "passed",
+      "reporter": "maintainer",
+      "scope": "Surface-level retest of the current installed setup after the Foundation/TC 1.1.6 checkpoint fix. The reported movement issue is resolved. Individual camera modes, numeric mechanics, save/restore edge cases and multiplayer coverage were not enumerated.",
+      "foundationVersion": "1.1.6",
+      "contentPackVersion": "1.1.6",
+      "fpsVersion": "0.2.3",
+      "divineVersion": "0.2.7",
+      "exhaustiveRuntimeVerification": false
+    },
+    "agentLaunchedGame": false,
+    "exhaustiveRuntimeVerification": false
   }
 }

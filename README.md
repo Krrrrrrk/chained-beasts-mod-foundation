@@ -2,7 +2,7 @@
 
 **1.1.6 fixes a checkpoint error in the initial 1.2.0 update that could interrupt a new run or leave it stuck.** The new named skill/injury save format is supported alongside older checkpoints.
 
-Updated for **Chained Beasts 1.2.0 (Steam build 27542405)**. Builds and offline checks pass; this update has not been tested in game. The previous surface-level test was on 1.0.3.
+The current setup has passed a surface-level retest on **Chained Beasts 1.2.0 (Steam build 27542405)** after the Foundation/TC **1.1.6** checkpoint fix. Basic play is working again, including the reported movement issue. This does not establish every mechanic, save/resume case or multiplayer interaction.
 
 I started messing around with modding **Chained Beasts** and ended up making two things:
 
@@ -218,7 +218,7 @@ If you want to get deeper into how it all works, there's documentation on the [a
 
 This release was built for **Chained Beasts 1.2.0 (Steam build 27542405)**, **Unity 6000.3.21f1**, **Windows x64**, and the BepInEx version linked above.
 
-Earlier releases worked in surface-level Solo and multiplayer tests. The 1.2.0 compatibility update passes builds and offline checks; skill combinations, save/resume cases, camera behavior and host/client play still need an in-game retest.
+The current setup is reported working after the 1.1.6 checkpoint fix. Builds and offline checks also pass. Skill combinations, individual camera modes, save/resume cases and host/client play have not been exhaustively checked.
 
 A few known limitations:
 

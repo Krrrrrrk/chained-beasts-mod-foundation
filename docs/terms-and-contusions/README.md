@@ -2,7 +2,7 @@
 
 **Terms & Contusions** is the experimental gameplay pack built on Chained Beasts Mod Foundation. The current release is **1.1.6**.
 
-This release targets **game 1.2.0 / Steam build 27542405**. Compilation and offline checks pass; gameplay and multiplayer retesting are pending.
+This release targets **game 1.2.0 / Steam build 27542405**. The current setup passed a surface-level retest after the 1.1.6 checkpoint fix. Compilation and offline checks also pass; broader mechanics and multiplayer coverage remain limited.
 Older releases through 0.9.1 target game 1.0.1.
 See [compatibility notes](../GAME_UPDATE_1.2.0.md) and [multiplayer setup](../MULTIPLAYER.md).
 
@@ -89,7 +89,7 @@ For removal or a return to an older version, follow [uninstalling and rolling ba
 
 ## Verification and known limitations
 
-- The 1.2.0 update passes builds and offline checks. Individual entries, interactions and checkpoint cases still need in-game retesting. See [release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6) and the [mechanics review](../ACTIVATION_FEEDBACK.md).
+- The current 1.2.0 setup is reported working after the 1.1.6 checkpoint fix. Builds and offline checks pass. Individual entries, interactions and checkpoint cases are not exhaustively verified. See [release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6) and the [mechanics review](../ACTIVATION_FEEDBACK.md).
 - Multiplayer testing of **0.9.6** went well, but I still expect weird edge cases. **Iron Grip in 0.9.7 worked in my manual test; its multiplayer coverage still needs checking.** Every PC needs matching gameplay DLLs, content settings and the [required lobby/checkpoint setup](../MULTIPLAYER.md). Developer actions and forced offers still require the actual Solo session/authority checks.
 - Original icons and models are not included; the pack reuses visuals already present in the installed game.
 - New descriptions use English fallback. Previously supplied translations are retained but have not had native-speaker review.

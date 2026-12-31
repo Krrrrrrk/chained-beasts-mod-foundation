@@ -4,7 +4,7 @@
 
 Foundation supplies reusable registration, checkpoint state, modifiers and lifecycle integration. Separate plugins own their definitions and gameplay rules. The [**1.1.6 release**](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6) targets Chained Beasts 1.2.0 / Steam build 27542405 and retains experimental multiplayer and confirmed activation feedback. Foundation can be installed without Terms & Contusions.
 
-Start with the setup below, then follow the [separate-mod walkthrough](SEPARATE_MOD.md). The 1.2.0 update passes compilation and offline checks; gameplay, checkpoint and host/client retesting remain pending. See [release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6).
+Start with the setup below, then follow the [separate-mod walkthrough](SEPARATE_MOD.md). The maintainer reports the current 1.2.0 setup working after the 1.1.6 checkpoint fix. Compilation and offline checks pass; broader checkpoint and host/client cases remain unverified. See [release notes](https://github.com/Krrrrrrk/chained-beasts-mod-foundation/releases/tag/v1.1.6).
 
 ## Products and prerequisites
 
